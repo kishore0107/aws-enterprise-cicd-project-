@@ -1,0 +1,31 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+    commands:
+      - echo "Installing build environment"
+
+  pre_build:
+    commands:
+      - echo "Checking Java version"
+      - java -version
+      - echo "Checking Maven version"
+      - mvn -version
+
+  build:
+    commands:
+      - echo "Starting Maven build"
+      - mvn -B clean verify
+
+  post_build:
+    commands:
+      - echo "Build completed successfully"
+      - echo "Preparing deployment artifact"
+
+artifacts:
+  files:
+    - target/ROOT.war
+
